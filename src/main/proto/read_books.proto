@@ -1,0 +1,86 @@
+syntax = "proto3";
+package de.tub;
+
+service ReadBooksService{
+
+  rpc showAllBooksService(Show_All_Books_Request) returns (Show_All_Books_Response);
+  rpc searchABook(Search_A_Book_Request) returns (Search_A_Book_Response);
+  rpc getBookInfo(Get_Book_Info_Request) returns (Get_Book_Info_Response);
+  rpc rateABook(Rate_A_Book_Request) returns (Rate_A_Book_Response);
+
+}
+
+message Show_All_Books_Request {
+
+  RequestType requestType = 1;
+
+}
+
+message Show_All_Books_Response {
+
+  bool success = 1;
+
+  repeated string books = 2;
+
+}
+
+message Search_A_Book_Request {
+
+  RequestType requestType = 1;
+
+  string searchInput = 2;
+}
+
+message Search_A_Book_Response {
+
+  bool success = 1;
+
+  repeated string searchResults = 2;
+
+}
+
+message Get_Book_Info_Request {
+
+  RequestType requestType = 1;
+
+  string book = 2;
+
+}
+
+message Get_Book_Info_Response {
+
+  string bookTitle = 1;
+  string author = 2;
+  int32 year = 3;
+  int32 pages = 4;
+  float averageRating = 5;
+  bool succes = 6;
+
+}
+
+message Rate_A_Book_Request{
+
+  string bookTitle = 1;
+
+  int32 rating = 2;
+
+}
+
+message Rate_A_Book_Response{
+
+  string bookTitle = 1;
+
+  float newAvarageRating = 2;
+
+  bool positiv_negative_rating = 3;
+}
+
+enum RequestType {
+
+  Exit_Request = 0;
+  Rate_A_Book = 1;
+  Show_All_Books = 2;
+  Get_Book_Info = 3;
+  Search_A_Book = 4;
+
+}
